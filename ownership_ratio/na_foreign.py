@@ -26,8 +26,10 @@ except Exception as e:
     raise RuntimeError("yfinance가 필요합니다. 'pip install yfinance' 후 재시도하세요.") from e
 
 # 설정: 종목 코드, 기간
-ticker_krx = "035420"     # 네이버
-ticker_yf = "035420.KS"   # Yahoo Finance용
+# ticker_krx = "035420"     # 네이버
+# ticker_yf = "035420.KS"   # Yahoo Finance용
+ticker_krx = "093320"     # 네이버
+ticker_yf = "093320.KS"   # Yahoo Finance용
 end = datetime.today()
 start = end - timedelta(days=365*10 + 30)  # 약 10년 + 여유
 
@@ -135,7 +137,8 @@ df_month = df.resample('M').last()
 
 # 출력 디렉터리
 os.makedirs('outputs', exist_ok=True)
-df_month.to_csv('outputs/naver_foreign_and_price.csv', index=True, float_format='%.6f')
+# df_month.to_csv('outputs/naver_foreign_and_price.csv', index=True, float_format='%.6f')
+df_month.to_csv('outputs/kinx_foreign_and_price.csv', index=True, float_format='%.6f')
 
 # 4) 그래프: 왼쪽 축=외국인 지분율(%), 오른쪽 축=주가(종가)
 plt.rcParams.update({'figure.max_open_warning': 0})
@@ -156,7 +159,10 @@ lines_1, labels_1 = ax1.get_legend_handles_labels()
 lines_2, labels_2 = ax2.get_legend_handles_labels()
 ax1.legend(lines_1 + lines_2, labels_1 + labels_2, loc='upper left')
 
-plt.title('NAVER (035420) - Monthly Foreign Ownership (%) vs Adjusted Close (KRW)\n(Last 10 years)')
+# plt.title('NAVER (035420) - Monthly Foreign Ownership (%) vs Adjusted Close (KRW)\n(Last 10 years)')
+plt.title('NAVER (093320) - Monthly Foreign Ownership (%) vs Adjusted Close (KRW)\n(Last 10 years)')
 fig.tight_layout()
-plt.savefig('outputs/naver_foreign_and_price.png', dpi=300)
-print("완료: outputs/naver_foreign_and_price.png 및 outputs/naver_foreign_and_price.csv 생성됨.")
+# plt.savefig('outputs/naver_foreign_and_price.png', dpi=300)
+# print("완료: outputs/naver_foreign_and_price.png 및 outputs/naver_foreign_and_price.csv 생성됨.")
+plt.savefig('outputs/kinx_foreign_and_price.png', dpi=300)
+print("완료: outputs/kinx_foreign_and_price.png 및 outputs/naver_foreign_and_price.csv 생성됨.")
